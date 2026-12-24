@@ -28,3 +28,31 @@ document.querySelectorAll('[data-copy]').forEach(button=>{button.addEventListene
   const ua=navigator.userAgent||'';
   select(/Windows/i.test(ua)?'windows':'android');
 })();
+
+(function(){
+  // Menu: Escape fecha e devolve o foco; clicar num link fecha
+  const btn=document.querySelector('.menu-btn'),nav=document.querySelector('#menu');
+  if(btn&&nav){
+    const sync=()=>btn.setAttribute('aria-label',nav.classList.contains('open')?'Fechar menu':'Abrir menu');
+    sync();btn.addEventListener('click',sync);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');sync();btn.focus();}});
+    nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');sync();}});
+  }
+  // theme-color acompanha o tema escolhido (barra do Android)
+  const metas=document.querySelectorAll('meta[name="theme-color"]');
+  const paintBar=()=>{const dark=document.documentElement.dataset.theme==='dark';metas.forEach(m=>m.removeAttribute('media'));metas.forEach(m=>m.setAttribute('content',dark?'#071a12':'#0b2e1f'));};
+  paintBar();
+  const tg=document.querySelector('[data-theme-toggle]');
+  if(tg)tg.addEventListener('click',()=>setTimeout(paintBar,0));
+  // Abas de download: setas do teclado (padrão WAI-ARIA)
+  const tabs=[...document.querySelectorAll('[data-download-tab]')];
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('keydown',e=>{
+      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+      e.preventDefault();
+      const next=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];
+      tabs.forEach(t=>t.tabIndex=t===next?0:-1);next.focus();next.click();
+    });
+    tab.addEventListener('click',()=>tabs.forEach(t=>t.tabIndex=t===tab?0:-1));
+  });
+})();

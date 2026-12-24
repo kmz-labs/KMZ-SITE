@@ -84,3 +84,16 @@ html[data-theme="dark"] .theme-icon.icon-sun{display:block}
   .theme-label{min-width:40px}
 }
 @media(max-width:380px){.theme-label{display:none}.theme-btn{min-width:60px;padding-right:6px}}
+
+/* Acessibilidade e performance (2026-12-24) */
+:root{--link:#166534}
+html[data-theme="dark"]{--link:#86efac}
+a{color:var(--link)}
+.nav a,.site-footer nav a{display:inline-flex;align-items:center;min-height:44px}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+summary{min-height:44px;display:flex;align-items:center}
+main:focus{outline:none}
+img{max-width:100%}
+::selection{background:#bbf7d0;color:#0b2e1f}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(max-width:680px){.btns .btn{flex:1 1 auto}.download-tabs button{min-height:48px;flex:1}}
