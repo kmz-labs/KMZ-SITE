@@ -1,0 +1,19 @@
+{
+  "name": "KMZ",
+  "short_name": "KMZ",
+  "lang": "pt-BR",
+  "description": "Apps para estudo e melhoria do cotidiano, em desenvolvimento.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f4f8f5",
+  "theme_color": "#0b2e1f",
+  "icons": [
+    {
+      "src": "assets/img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kmz-labs.github.io/KMZ-SITE/sitemap.xml
