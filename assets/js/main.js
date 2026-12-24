@@ -10,7 +10,7 @@ document.querySelectorAll('[data-copy]').forEach(button=>{button.addEventListene
   function current(){return root.dataset.theme==='dark'?'dark':'light';}
   function paint(){
     const dark=current()==='dark';
-    if(button){button.textContent=dark?'☀️ Claro':'🌙 Escuro';button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Mudar para tema claro':'Mudar para tema escuro');}
+    if(button){const label=button.querySelector('.theme-label');if(label)label.textContent=dark?'Claro':'Escuro';button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Mudar para tema claro':'Mudar para tema escuro');button.title=dark?'Tema claro':'Tema escuro';}
   }
   paint();
   if(button){button.addEventListener('click',()=>{const next=current()==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('kmz-theme',next);}catch(e){}paint();});}
