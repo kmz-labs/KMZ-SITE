@@ -2,17 +2,38 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Downloads — KMZ</title><meta name="description" content="Downloads oficiais dos aplicativos KMZ.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2e1f'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='24' font-weight='900' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("kmz-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
 <link rel="stylesheet" href="assets/css/style.css"></head>
 <body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header"><div class="wrap header-inner">
 <a class="logo" href="index.html" aria-label="KMZ — início">KMZ<span>.</span></a>
+<button class="theme-btn" type="button" data-theme-toggle aria-pressed="false">🌙 Escuro</button>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav id="menu" class="nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="apps.html">Apps</a><a href="downloads.html" aria-current="page">Downloads</a><a href="ajuda.html">Ajuda</a><a href="apoie.html">Apoie</a><a href="suporte.html">Suporte</a></nav></div></header>
-<main id="conteudo"><section class="hero"><div class="wrap hero-inner"><div><p class="pill">Fonte oficial</p><h1>Downloads</h1><p class="lead">Baixe somente pelos canais oficiais da KMZ. Versão, tamanho e checksum serão exibidos junto de cada arquivo quando uma release pública estiver pronta.</p></div></div></section>
-<section class="section wrap"><div class="grid two">
-<article class="card featured"><span class="tag">Em testes</span><h2>EletroNIC — Android</h2><p>Ainda não há APK público em release oficial. Assim que a versão de testes for liberada, o botão de download direto aparecerá aqui.</p><p><a class="btn primary" href="https://github.com/kmz-labs/EletroNIC/releases" rel="noopener">Ver releases no GitHub</a></p><p class="small">Repositório oficial: kmz-labs/EletroNIC</p></article>
-<article class="card"><h2>Outros projetos</h2><p>SecurityCam e KMZ Secure estão em preparação e ainda não possuem download público nesta página.</p><p><a class="text-link" href="https://github.com/kmz-labs" rel="noopener">GitHub oficial da KMZ →</a></p></article></div>
-<div class="notice"><h2>Instalação segura</h2><p>Confira se o endereço é oficial antes de instalar. APKs fora da loja podem gerar avisos do Android; nunca baixe versões alteradas de sites desconhecidos.</p></div></section></main>
+<main id="conteudo"><section class="hero"><div class="wrap hero-inner"><div><p class="pill">Fonte oficial</p><h1>Downloads</h1><p class="lead">Baixe somente pelos canais oficiais da KMZ. Escolha Android ou Windows. Os botões baixam direto da release oficial no GitHub, com checksum para conferir.</p></div></div></section>
+<section class="section wrap">
+<div class="download-tabs" role="tablist" aria-label="Escolher sistema">
+<button type="button" role="tab" data-download-tab="android" aria-selected="true">Android</button>
+<button type="button" role="tab" data-download-tab="windows" aria-selected="false">Windows</button>
+</div>
+<article class="card featured" data-download-panel="android">
+<span class="tag">EletroNIC 1.0.0 · testes</span>
+<h2>EletroNIC para Android</h2>
+<p>APK oficial de testes, fora da Play Store. Ao instalar, o Android pode pedir permissão para instalar apps desta fonte e mostrar avisos de segurança.</p>
+<dl class="meta-list"><dt>Arquivo</dt><dd>EletroNIC-android.apk</dd><dt>Versão</dt><dd>1.0.0 (testes)</dd><dt>Tamanho / SHA256</dt><dd>Exibidos na release oficial e em SHA256SUMS.txt</dd></dl>
+<p><a class="btn primary" href="https://github.com/kmz-labs/EletroNIC/releases/latest/download/EletroNIC-android.apk">Baixar APK direto</a> <a class="btn ghost" href="https://github.com/kmz-labs/EletroNIC/releases/latest" rel="noopener">Ver release e checksum</a></p>
+<p class="small">Se o download direto ainda não abrir, a release está em publicação; use a página de releases oficial.</p>
+</article>
+<article class="card featured" data-download-panel="windows" hidden>
+<span class="tag">EletroNIC 1.0.0 · testes</span>
+<h2>EletroNIC para Windows</h2>
+<p>EXE portátil oficial de testes, sem assinatura digital. O Windows SmartScreen pode avisar; confira se baixou deste site/GitHub oficial e compare o SHA256 antes de executar.</p>
+<dl class="meta-list"><dt>Arquivo</dt><dd>EletroNIC-windows-x64.exe</dd><dt>Versão</dt><dd>1.0.0 (testes)</dd><dt>Tamanho / SHA256</dt><dd>Exibidos na release oficial e em SHA256SUMS.txt</dd></dl>
+<p><a class="btn primary" href="https://github.com/kmz-labs/EletroNIC/releases/latest/download/EletroNIC-windows-x64.exe">Baixar EXE direto</a> <a class="btn ghost" href="https://github.com/kmz-labs/EletroNIC/releases/latest" rel="noopener">Ver release e checksum</a></p>
+<p class="small">Se o download direto ainda não abrir, a release está em publicação; use a página de releases oficial.</p>
+</article>
+<div class="notice"><h2>Instalação segura</h2><p>Baixe somente da KMZ/GitHub oficial. APK fora da Play Store e EXE sem assinatura geram avisos normais do sistema; nunca instale versões alteradas de sites desconhecidos.</p></div>
+</section></main>
 <footer class="site-footer"><div class="wrap footer-grid">
 <div><a class="logo dark" href="index.html">KMZ<span>.</span></a><p>Apps para estudo e melhoria do cotidiano, em desenvolvimento.</p></div>
 <nav aria-label="Links do rodapé"><a href="apps.html">Apps</a><a href="downloads.html">Downloads</a><a href="ajuda.html">Ajuda</a><a href="apoie.html">Apoie</a></nav>
