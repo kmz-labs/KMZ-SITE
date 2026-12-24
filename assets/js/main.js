@@ -56,3 +56,21 @@ document.querySelectorAll('[data-copy]').forEach(button=>{button.addEventListene
     tab.addEventListener('click',()=>tabs.forEach(t=>t.tabIndex=t===tab?0:-1));
   });
 })();
+
+(function(){
+  var form=document.querySelector('#feedback-form');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var get=function(id){var el=form.querySelector('#'+id);return el?el.value.trim():'';};
+    var nome=get('fb-nome'),app=get('fb-app'),sistema=get('fb-sistema'),tipo=get('fb-tipo'),msg=get('fb-mensagem');
+    if(!msg){var ta=form.querySelector('#fb-mensagem');if(ta)ta.focus();return;}
+    var subject='[KMZ] '+tipo+' \u2014 '+app;
+    var lines=['Tipo: '+tipo,'Aplicativo: '+app,'Sistema: '+sistema];
+    if(nome)lines.push('Nome: '+nome);
+    lines.push('','Mensagem:',msg,'','\u2014 Enviado pelo formul\u00e1rio de feedback do site KMZ');
+    window.location.href='mailto:kmzsuportt1@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+    var fb=form.querySelector('[data-feedback-status]');
+    if(fb)fb.textContent='Seu aplicativo de e-mail deve abrir com a mensagem pronta \u2014 confira e envie por l\u00e1. Nada foi enviado automaticamente.';
+  });
+})();
