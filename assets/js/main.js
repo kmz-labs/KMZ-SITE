@@ -74,3 +74,32 @@ document.querySelectorAll('[data-copy]').forEach(button=>{button.addEventListene
     if(fb)fb.textContent='Seu aplicativo de e-mail deve abrir com a mensagem pronta \u2014 confira e envie por l\u00e1. Nada foi enviado automaticamente.';
   });
 })();
+
+(function(){
+  // PWA: registra service worker e sugere instalar (dispensável por 14 dias)
+  var script=document.currentScript||document.querySelector('script[src*="assets/js/main.js"]');
+  var base='';
+  if(script){var src=script.getAttribute('src')||'';var i=src.indexOf('assets/js/main.js');if(i>0)base=src.slice(0,i);}
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register(base+'sw.js').catch(function(){});});}
+  var standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(standalone)return;
+  var KEY='kmz-pwa-dismissed-at';
+  try{var at=+localStorage.getItem(KEY)||0;if(at&&Date.now()-at<14*24*60*60*1000)return;}catch(e){}
+  var deferred=null,banner=null;
+  function dismiss(){try{localStorage.setItem(KEY,String(Date.now()));}catch(e){}if(banner)banner.remove();}
+  function show(html,canInstall){
+    if(banner)return;
+    banner=document.createElement('div');banner.className='pwa-banner';banner.setAttribute('role','region');banner.setAttribute('aria-label','Instalar o site KMZ como aplicativo');
+    banner.innerHTML='<img src="'+base+'assets/img/icon.svg" alt="" width="40" height="40"><div class="pwa-text"><strong>Instalar a KMZ</strong><span>'+html+'</span></div>'+(canInstall?'<button type="button" class="btn primary pwa-install">Instalar</button>':'')+'<button type="button" class="pwa-close" aria-label="Agora não">Agora não</button>';
+    document.body.appendChild(banner);
+    banner.querySelector('.pwa-close').addEventListener('click',dismiss);
+    var btn=banner.querySelector('.pwa-install');
+    if(btn)btn.addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(c){deferred=null;if(c&&c.outcome==='accepted'){if(banner)banner.remove();}else dismiss();});});
+  }
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show('Acesse os apps KMZ direto da tela inicial, como um aplicativo.',true);});
+  window.addEventListener('appinstalled',function(){if(banner)banner.remove();});
+  var ua=navigator.userAgent||'';
+  if(/iPhone|iPad|iPod/i.test(ua)&&/Safari/i.test(ua)&&!/CriOS|FxiOS/i.test(ua)){
+    setTimeout(function(){show('Toque em Compartilhar e depois em “Adicionar à Tela de Início”.',false);},1200);
+  }
+})();
