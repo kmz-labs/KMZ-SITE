@@ -1,4 +1,4 @@
-const CACHE="kmz-site-v20261225-downloads4";
+const CACHE="kmz-site-v20261225-eletronic104";
 const CORE=["./","index.html","apps.html","downloads.html","ajuda.html","apoie.html","suporte.html","feedback.html","novidades.html","sobre.html","apps/tomplay.html","apps/eletronic.html","404.html","privacidade.html","termos.html","manifest.webmanifest","assets/css/style.css","assets/js/main.js","assets/img/icon.svg","assets/img/logo.svg","assets/img/qr-downloads.svg","apps/secure.html"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
