@@ -346,3 +346,12 @@ summary{line-height:1.45;gap:10px}
   .three{grid-template-columns:1fr}
   .badge{font-size:.82rem}
 }
+
+/* Ícones próprios dos apps KMZ */
+.app-icon{display:flex;align-items:center;line-height:0}
+.app-icon img{width:56px;height:56px;border-radius:15px;box-shadow:0 10px 24px rgba(7,26,18,.22);display:block}
+.app-icon-small img{width:44px;height:44px;border-radius:12px}
+.app-icon-page{margin:18px 0 4px}.app-icon-page img{width:76px;height:76px;border-radius:20px}
+.app-heading{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.app-heading img{width:44px;height:44px;border-radius:12px;box-shadow:0 8px 20px rgba(7,26,18,.18)}.app-heading h2{margin:0}
+
+.app-tile img{width:44px;height:44px;border-radius:12px;display:block}
