@@ -380,3 +380,12 @@ summary{line-height:1.45;gap:10px}
   .download-tabs button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.download-app-option,.download-app-chevron{transition:none}.download-app-option:hover{transform:none}}
+
+/* Varredura 2026-12-25: contraste AA e títulos de card */
+.btn.primary{background:#15803d}
+html[data-theme="dark"] .btn.primary{background:var(--green)}
+.download-tabs button[aria-selected="true"]{background:#15803d;border-color:#15803d}
+html[data-theme="dark"] .download-tabs button[aria-selected="true"]{background:var(--green);border-color:var(--green)}
+.eyebrow,.change-date,.status-ok{color:#166534}
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .change-date,html[data-theme="dark"] .status-ok{color:#4ade80}
+.card h2.card-title{font-size:1.17em;line-height:1.25;margin:0}
