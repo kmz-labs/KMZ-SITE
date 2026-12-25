@@ -103,3 +103,24 @@ document.querySelectorAll('[data-copy]').forEach(button=>{button.addEventListene
     setTimeout(function(){show('Toque em Compartilhar e depois em “Adicionar à Tela de Início”.',false);},1200);
   }
 })();
+
+
+(function(){
+  // Compartilhar, copiar link e busca de apps — sem rastreamento
+  function feedback(btn,msg){var s=btn.parentElement&&btn.parentElement.querySelector('[data-share-feedback]');if(s)s.textContent=msg;}
+  document.querySelectorAll('[data-share]').forEach(function(btn){btn.addEventListener('click',async function(){
+    var data={title:btn.dataset.shareTitle||document.title,text:btn.dataset.shareText||'Conheça os apps KMZ',url:btn.dataset.shareUrl||location.href};
+    try{if(navigator.share){await navigator.share(data);feedback(btn,'Compartilhado.');}else{await navigator.clipboard.writeText(data.url);feedback(btn,'Link copiado.');}}
+    catch(e){if(e&&e.name!=='AbortError')feedback(btn,'Não foi possível compartilhar agora.');}
+  });});
+  document.querySelectorAll('[data-copy-link]').forEach(function(btn){btn.addEventListener('click',async function(){
+    try{await navigator.clipboard.writeText(btn.dataset.copyLink||location.href);feedback(btn,'Link copiado.');}
+    catch(e){feedback(btn,'Não foi possível copiar automaticamente.');}
+  });});
+  var input=document.querySelector('[data-app-search]');
+  if(input){var cards=[...document.querySelectorAll('[data-search]')];var empty=document.querySelector('[data-search-empty]');
+    input.addEventListener('input',function(){var q=input.value.trim().toLowerCase();var visible=0;
+      cards.forEach(function(card){var show=!q||card.dataset.search.toLowerCase().includes(q);card.hidden=!show;if(show)visible++;});
+      if(empty)empty.hidden=visible!==0;
+    });}
+})();
