@@ -306,3 +306,43 @@ summary{line-height:1.45;gap:10px}
 @media(min-width:681px){
  .download-actions .badge{flex:0 1 auto;padding-inline:16px}
 }
+
+/* ===== Correção mobile definitiva (2026-12-24) =====
+   A regra de 900px acima sobrescrevia a de 680px (mesma especificidade,
+   declarada depois), forçando 2 colunas estreitas no celular.
+   Este bloco final vence a cascata: celular = 1 coluna, largura total. */
+.badge-row .badge,.card .tag,.card .pill{flex:0 1 auto;align-self:flex-start}
+.badge{max-width:100%}
+@media(max-width:760px){
+  .grid,.cards,.three,.two,.roadmap-grid,.shortcut-grid,.footer-grid,.hero-grid{grid-template-columns:1fr!important}
+  .gallery{grid-template-columns:1fr!important}
+  .card{width:100%;padding:22px 20px;gap:13px}
+  .card p{line-height:1.6}
+  .badge-row{gap:7px}
+  .badge{font-size:.8rem;padding:4px 10px;min-height:28px;border-radius:999px}
+  .tag,.pill{font-size:.8rem;padding:4px 10px}
+  .download-actions .badge{flex:0 1 auto;min-height:34px;padding:6px 12px;font-size:.84rem}
+  .download-actions .btn{flex:1 1 100%}
+  .app-tiles{grid-template-columns:repeat(2,1fr)}
+  .truth{grid-template-columns:repeat(3,1fr)}
+  .truth.four{grid-template-columns:repeat(4,1fr)}
+  .change-card{grid-template-columns:1fr!important}
+  .feedback-form .row{grid-template-columns:1fr!important}
+  .section-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .platform-table{min-width:480px}
+  .meta-list{grid-template-columns:1fr}
+  .hero-shot{width:min(240px,78%)}
+  .kmz-window{width:100%}
+  .quick-actions .btn,.share-bar .btn{flex:1 1 42%}
+}
+@media(max-width:400px){
+  .wrap{width:calc(100% - 24px)}
+  .card{padding:20px 17px}
+  .badge{font-size:.78rem}
+  .quick-actions .btn,.share-bar .btn{flex-basis:100%}
+}
+@media(min-width:761px) and (max-width:900px){
+  .cards,.roadmap-grid{grid-template-columns:repeat(2,1fr)}
+  .three{grid-template-columns:1fr}
+  .badge{font-size:.82rem}
+}
