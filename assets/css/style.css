@@ -355,3 +355,27 @@ summary{line-height:1.45;gap:10px}
 .app-heading{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.app-heading img{width:44px;height:44px;border-radius:12px;box-shadow:0 8px 20px rgba(7,26,18,.18)}.app-heading h2{margin:0}
 
 .app-tile img{width:44px;height:44px;border-radius:12px;display:block}
+
+/* Downloads: plataforma filtra tudo; apps compactos expandem detalhes */
+.download-browser h2{margin:.35rem 0 18px}
+.download-instruction{color:var(--muted);margin:0 0 18px}
+.download-app-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.download-app-option{appearance:none;width:100%;min-height:76px;display:flex;align-items:center;gap:14px;text-align:left;font:inherit;color:var(--ink);background:linear-gradient(180deg,var(--card),var(--surface-2));border:1px solid var(--card-border);border-radius:14px;padding:14px 16px;cursor:pointer;box-shadow:var(--card-shadow);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.download-app-option:hover{transform:translateY(-2px);border-color:#9fc7ad}
+.download-app-option:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.download-app-option.is-selected{border-color:var(--green);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 35%,transparent),var(--card-shadow)}
+.download-app-option img{width:44px;height:44px;border-radius:12px;flex:0 0 auto}
+.download-app-copy{display:grid;gap:3px;min-width:0;flex:1}
+.download-app-copy strong{font-size:1.05rem;line-height:1.25}
+.download-app-copy small{color:var(--muted);font-weight:750;line-height:1.35}
+.download-app-chevron{font-size:1.8rem;line-height:1;color:var(--muted);transition:transform .18s ease}
+.download-app-option.is-selected .download-app-chevron{transform:rotate(90deg);color:var(--green)}
+.download-details .download-detail{width:100%}
+.download-steps{margin-top:28px}
+@media(max-width:760px){
+  .download-app-list{grid-template-columns:1fr;gap:12px}
+  .download-app-option{min-height:72px;padding:13px 14px}
+  .download-tabs{display:grid;grid-template-columns:1fr 1fr}
+  .download-tabs button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.download-app-option,.download-app-chevron{transition:none}.download-app-option:hover{transform:none}}

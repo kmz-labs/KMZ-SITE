@@ -21,12 +21,31 @@ document.querySelectorAll('[data-copy]').forEach(button=>{button.addEventListene
 })();
 (function(){
   const tabs=[...document.querySelectorAll('[data-download-tab]')];
-  const panels=[...document.querySelectorAll('[data-download-panel]')];
-  if(!tabs.length)return;
-  function select(name){tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.downloadTab===name)));panels.forEach(p=>{p.hidden=p.dataset.downloadPanel!==name;});}
-  tabs.forEach(t=>t.addEventListener('click',()=>select(t.dataset.downloadTab)));
-  const ua=navigator.userAgent||'';
-  select(/Windows/i.test(ua)?'windows':'android');
+  const options=[...document.querySelectorAll('[data-download-app]')];
+  const details=[...document.querySelectorAll('[data-download-detail]')];
+  if(!tabs.length||!options.length)return;
+  const platformName=document.querySelector('[data-download-platform-name]');
+  const params=new URLSearchParams(location.search);
+  let platform=params.get('sistema');
+  if(platform!=='android'&&platform!=='windows')platform=/Windows/i.test(navigator.userAgent||'')?'windows':'android';
+  let app=params.get('app')||'eletronic';
+  function available(option){return option.dataset.platforms.split(/\s+/).includes(platform);}
+  function render(updateUrl){
+    if(!options.some(o=>o.dataset.downloadApp===app&&available(o)))app=options.find(available).dataset.downloadApp;
+    tabs.forEach(t=>{const active=t.dataset.downloadTab===platform;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});
+    if(platformName)platformName.textContent=platform==='windows'?'Windows':'Android';
+    options.forEach(o=>{
+      const show=available(o),active=show&&o.dataset.downloadApp===app;
+      o.hidden=!show;o.setAttribute('aria-expanded',String(active));o.classList.toggle('is-selected',active);
+      o.querySelectorAll('[data-platform-status]').forEach(s=>{s.hidden=s.dataset.platformStatus!==platform;});
+    });
+    details.forEach(d=>{d.hidden=!(d.dataset.platform===platform&&d.dataset.app===app);});
+    document.querySelectorAll('[data-platform-section]').forEach(s=>{s.hidden=s.dataset.platformSection!==platform;});
+    if(updateUrl){const url=new URL(location.href);url.searchParams.set('sistema',platform);url.searchParams.set('app',app);history.replaceState(null,'',url);}
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>{platform=t.dataset.downloadTab;render(true);}));
+  options.forEach(o=>o.addEventListener('click',()=>{app=o.dataset.downloadApp;render(true);}));
+  render(false);
 })();
 
 (function(){
