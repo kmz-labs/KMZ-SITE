@@ -1,4 +1,4 @@
-const CACHE="kmz-site-v20261224-pwa1";
+const CACHE="kmz-site-v20261224-ios1";
 const CORE=["./","index.html","apps.html","downloads.html","ajuda.html","apoie.html","suporte.html","feedback.html","novidades.html","privacidade.html","termos.html","manifest.webmanifest","assets/css/style.css","assets/js/main.js","assets/img/icon.svg","assets/img/logo.svg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
