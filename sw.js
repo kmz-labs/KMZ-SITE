@@ -1,4 +1,4 @@
-const CACHE="kmz-site-v20261225-varredura2";
+const CACHE="kmz-site-v20261225-eletronic105";
 const CORE=["./","index.html","apps.html","downloads.html","ajuda.html","apoie.html","suporte.html","feedback.html","novidades.html","sobre.html","apps/tomplay.html","apps/eletronic.html","404.html","privacidade.html","termos.html","manifest.webmanifest","assets/css/style.css","assets/js/main.js","assets/img/icon.svg","assets/img/logo.svg","assets/img/qr-downloads.svg","assets/img/qr-eletronic.svg","assets/img/qr-tomplay.svg","assets/img/pix-qr.svg","assets/img/apps/eletronic.svg","assets/img/apps/tomplay.svg","assets/img/apps/secure.svg","assets/img/apps/treino.svg","assets/img/apps/securitycam.svg","assets/img/apps/novos-apps.svg","apps/secure.html"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
