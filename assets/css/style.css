@@ -370,6 +370,7 @@ summary{line-height:1.45;gap:10px}
 .download-app-copy small{color:var(--muted);font-weight:750;line-height:1.35}
 .download-app-chevron{font-size:1.8rem;line-height:1;color:var(--muted);transition:transform .18s ease}
 .download-app-option.is-selected .download-app-chevron{transform:rotate(90deg);color:var(--green)}
+[hidden]{display:none!important}
 .download-details .download-detail{width:100%}
 .download-steps{margin-top:28px}
 @media(max-width:760px){
