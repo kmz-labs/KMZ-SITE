@@ -189,3 +189,10 @@ html[data-theme="dark"] .beta-note{background:#2a2110;border-color:#92700c;color
 .qr-card{text-align:center}.qr-card img{width:180px;height:180px;background:#fff;border:1px solid var(--card-border);border-radius:14px;padding:8px}
 .week-news{border-left:6px solid var(--green)}
 @media(max-width:680px){body{font-size:16.5px}.quick-actions .btn,.share-bar .btn{flex:1 1 140px}.platform-table{min-width:560px}}
+/* Roadmap, selos, downloads diretos e atalhos */
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.badge{display:inline-flex;align-items:center;min-height:32px;border-radius:999px;padding:5px 11px;font-size:.84rem;font-weight:900;border:1px solid var(--card-border);background:var(--surface-2);color:var(--ink)}.badge-ok{background:#dcfce7;color:#166534;border-color:#86efac}.badge-beta{background:#fef3c7;color:#92400e;border-color:#fcd34d}.badge-soon{background:#ffedd5;color:#9a3412;border-color:#fdba74}.badge-no{background:#f1f5f9;color:#475569;border-color:#cbd5e1}html[data-theme="dark"] .badge-ok{background:#173d29;color:#bbf7d0;border-color:#2f5b43}html[data-theme="dark"] .badge-beta{background:#2a2110;color:#fde68a;border-color:#92700c}html[data-theme="dark"] .badge-soon{background:#2b1a0d;color:#fed7aa;border-color:#9a3412}html[data-theme="dark"] .badge-no{background:#1b2b22;color:#cbd5e1;border-color:#334155}
+.download-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}.download-actions .btn{flex:1 1 150px;text-align:center}
+.roadmap-grid .card{border-top:6px solid var(--green)}.roadmap-grid .roadmap-soon{border-top-color:#f59e0b}.roadmap-grid .roadmap-later{border-top-color:#94a3b8}
+.footer-title{font-weight:950;color:var(--ink);margin-bottom:2px}.site-footer nav a{font-weight:750}
+.shortcut-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.shortcut{display:grid;gap:6px;text-decoration:none;color:var(--ink)}.shortcut span{color:var(--muted)}@media(max-width:680px){.shortcut-grid{grid-template-columns:1fr}.download-actions .btn{flex-basis:100%}}
+
