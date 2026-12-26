@@ -80,7 +80,9 @@ document.querySelectorAll('[data-copy]').forEach(button=>{button.addEventListene
 (function(){
   var form=document.querySelector('#feedback-form');
   if(!form)return;
-  form.addEventListener('submit',function(e){
+  var action='gmail';
+  form.querySelectorAll('[data-feedback-action]').forEach(function(btn){btn.addEventListener('click',function(){action=btn.dataset.feedbackAction;});});
+  form.addEventListener('submit',async function(e){
     e.preventDefault();
     var get=function(id){var el=form.querySelector('#'+id);return el?el.value.trim():'';};
     var nome=get('fb-nome'),app=get('fb-app'),sistema=get('fb-sistema'),tipo=get('fb-tipo'),msg=get('fb-mensagem');
@@ -89,12 +91,29 @@ document.querySelectorAll('[data-copy]').forEach(button=>{button.addEventListene
     var lines=['Tipo: '+tipo,'Aplicativo: '+app,'Sistema: '+sistema];
     if(nome)lines.push('Nome: '+nome);
     lines.push('','Mensagem:',msg,'','\u2014 Enviado pelo formul\u00e1rio de feedback do site KMZ');
-    window.location.href='mailto:kmzsuportt1@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+    var body=lines.join('\n'),to='kmzsuportt1@gmail.com';
     var fb=form.querySelector('[data-feedback-status]');
-    if(fb)fb.textContent='Seu aplicativo de e-mail deve abrir com a mensagem pronta \u2014 confira e envie por l\u00e1. Nada foi enviado automaticamente.';
+    if(action==='copy'){
+      var text='Para: '+to+'\nAssunto: '+subject+'\n\n'+body;
+      try{await navigator.clipboard.writeText(text);if(fb)fb.textContent='Mensagem copiada \u2014 cole no seu e-mail e envie para '+to+'.';}
+      catch(err){
+        var area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();
+        var ok=false;try{ok=document.execCommand('copy');}catch(_){}area.remove();
+        if(fb)fb.textContent=ok?'Mensagem copiada \u2014 cole no seu e-mail e envie para '+to+'.':'N\u00e3o foi poss\u00edvel copiar automaticamente; use Abrir no Gmail.';
+      }
+      return;
+    }
+    if(action==='mailapp'){
+      window.location.href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      if(fb)fb.textContent='Seu aplicativo de e-mail deve abrir com a mensagem pronta \u2014 confira e envie por l\u00e1. Nada foi enviado automaticamente.';
+      return;
+    }
+    var gmail='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    var opened=window.open(gmail,'_blank','noopener');
+    if(!opened)window.location.href=gmail;
+    if(fb)fb.textContent='Gmail aberto com a mensagem pronta \u2014 confira e envie por l\u00e1. Nada foi enviado automaticamente.';
   });
 })();
-
 (function(){
   // PWA: registra service worker e sugere instalar (dispensável por 14 dias)
   var script=document.currentScript||document.querySelector('script[src*="assets/js/main.js"]');
