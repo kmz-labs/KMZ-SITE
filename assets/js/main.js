@@ -82,6 +82,15 @@ document.querySelectorAll('[data-copy]').forEach(button=>{button.addEventListene
   if(!form)return;
   var action='gmail';
   form.querySelectorAll('[data-feedback-action]').forEach(function(btn){btn.addEventListener('click',function(){action=btn.dataset.feedbackAction;});});
+  var tipoEl=form.querySelector('#fb-tipo'),appEl=form.querySelector('#fb-app'),msgEl=form.querySelector('#fb-mensagem');
+  var defaultPlaceholder=msgEl?msgEl.placeholder:'';
+  function syncIdea(){
+    var idea=tipoEl&&tipoEl.value==='Ideia de novo app';
+    if(idea&&appEl)appEl.value='Novo app (ideia)';
+    if(msgEl)msgEl.placeholder=idea?'Qual é a ideia? Que problema ela resolve, quem usaria e em que situação? Conte o uso principal que você imagina.':defaultPlaceholder;
+  }
+  if(tipoEl)tipoEl.addEventListener('change',syncIdea);
+  if(appEl)appEl.addEventListener('change',function(){if(appEl.value==='Novo app (ideia)'&&tipoEl){tipoEl.value='Ideia de novo app';syncIdea();}});
   form.addEventListener('submit',async function(e){
     e.preventDefault();
     var get=function(id){var el=form.querySelector('#'+id);return el?el.value.trim():'';};
