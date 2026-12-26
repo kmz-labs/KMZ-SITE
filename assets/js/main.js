@@ -27,13 +27,13 @@ document.querySelectorAll('[data-copy]').forEach(button=>{button.addEventListene
   const platformName=document.querySelector('[data-download-platform-name]');
   const params=new URLSearchParams(location.search);
   let platform=params.get('sistema');
-  if(platform!=='android'&&platform!=='windows')platform=/Windows/i.test(navigator.userAgent||'')?'windows':'android';
+  if(platform!=='android'&&platform!=='windows'&&platform!=='linux')platform=/Windows/i.test(navigator.userAgent||'')?'windows':(/Linux/i.test(navigator.userAgent||'')&&!/Android/i.test(navigator.userAgent||'')?'linux':'android');
   let app=params.get('app')||'eletronic';
   function available(option){return option.dataset.platforms.split(/\s+/).includes(platform);}
   function render(updateUrl){
     if(!options.some(o=>o.dataset.downloadApp===app&&available(o)))app=options.find(available).dataset.downloadApp;
     tabs.forEach(t=>{const active=t.dataset.downloadTab===platform;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});
-    if(platformName)platformName.textContent=platform==='windows'?'Windows':'Android';
+    if(platformName)platformName.textContent=platform==='windows'?'Windows':(platform==='linux'?'Linux':'Android');
     options.forEach(o=>{
       const show=available(o),active=show&&o.dataset.downloadApp===app;
       o.hidden=!show;o.setAttribute('aria-expanded',String(active));o.classList.toggle('is-selected',active);
