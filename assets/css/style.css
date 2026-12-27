@@ -391,3 +391,27 @@ html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .change-date,html[data-
 .card h2.card-title{font-size:1.17em;line-height:1.25;margin:0}
 
 .gallery-windows{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-downloads{margin:20px 0}@media(max-width:760px){.gallery-windows{grid-template-columns:1fr}}
+
+/* ===== Layout PC (2026-12-27): cards largos, sem coluna espremida =====
+   No PC os cards de apps ficavam em 4 colunas estreitas: selos quebravam
+   linha a linha e o texto virava coluna fina. Agora: largura maior,
+   3 colunas confortaveis (6 apps = 2 fileiras cheias), selos em linha. */
+@media(min-width:1024px){
+  .wrap{width:min(1240px,calc(100% - 64px))}
+  .cards,.roadmap-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+  .card{padding:30px;gap:16px;border-radius:16px}
+  .card h3,.card h2.card-title{font-size:1.35rem}
+  .card p{font-size:1.02rem;line-height:1.65}
+  .badge-row{gap:8px}
+  .badge{font-size:.85rem;padding:6px 12px;white-space:nowrap}
+  .tag,.pill{white-space:nowrap}
+  .feature-list li{line-height:1.6}
+  .download-actions .btn{flex:1 1 auto}
+  .hero-inner{padding:84px 0 72px}
+  .section{padding:76px 0}
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .footer-grid{gap:44px}
+}
+@media(min-width:1600px){
+  .wrap{width:min(1320px,calc(100% - 96px))}
+}
