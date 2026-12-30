@@ -1,0 +1,17 @@
+{
+    "apps": {
+        "eletronic": {
+            "disponivel": true,
+            "downloads": "https://kmz-labs.github.io/KMZ-SITE/downloads.html",
+            "nome": "EletroNIC",
+            "versao": "1.0.7"
+        },
+        "treino": {
+            "disponivel": false,
+            "downloads": "https://kmz-labs.github.io/KMZ-SITE/downloads.html",
+            "nome": "Treino KMZ",
+            "versao": "0.4.1"
+        }
+    },
+    "atualizadoEm": "2026-12-30"
+}
