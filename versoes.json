@@ -6,23 +6,29 @@
             "nome": "EletroNIC",
             "versao": "1.0.7"
         },
-        "treino": {
-            "disponivel": true,
-            "downloads": "https://kmz-labs.github.io/KMZ-SITE/downloads.html",
-            "nome": "Treino KMZ",
-            "versao": "0.4.4"
-        },
         "secure": {
-            "disponivel": true,
+            "disponivel": false,
             "downloads": "https://kmz-labs.github.io/KMZ-SITE/downloads.html",
             "nome": "KMZ Secure",
             "versao": "2.2.3"
         },
         "securitycam": {
-            "disponivel": true,
+            "disponivel": false,
             "downloads": "https://kmz-labs.github.io/KMZ-SITE/downloads.html",
             "nome": "SecurityCam",
             "versao": "1.3.3"
+        },
+        "tomplay": {
+            "disponivel": true,
+            "downloads": "https://kmz-labs.github.io/KMZ-SITE/downloads.html",
+            "nome": "KMZ TomPlay",
+            "versao": "1.2.3"
+        },
+        "treino": {
+            "disponivel": false,
+            "downloads": "https://kmz-labs.github.io/KMZ-SITE/downloads.html",
+            "nome": "Treino KMZ",
+            "versao": "0.4.4"
         }
     },
     "atualizadoEm": "2026-12-31"
