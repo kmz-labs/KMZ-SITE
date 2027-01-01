@@ -426,3 +426,15 @@ html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .change-date,html[data-
 .launch-countdown-grid small{color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.72rem}
 .launch-countdown-status{margin:14px 0 0;color:var(--muted);font-weight:700}
 @media(max-width:480px){.launch-countdown{padding:16px}.launch-countdown-grid{gap:7px}.launch-countdown-grid span{padding:11px 3px}}
+
+.launch-countdown{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--green) 55%,transparent);background:radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--green) 28%,transparent),transparent 55%),linear-gradient(135deg,#06281a,#0a3d24 55%,#06281a);color:#eafff2;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.15)}
+.launch-countdown::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);transform:translateX(-120%);animation:cd-shine 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes cd-shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.launch-countdown-title{color:#fff;letter-spacing:.02em}.launch-countdown-date{color:#b9f5cf}.launch-countdown-status{color:#d8ffe6}
+.launch-countdown-grid span{background:rgba(0,0,0,.42);border:1px solid rgba(125,255,170,.35);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 18px rgba(0,0,0,.25)}
+.launch-countdown-grid strong{color:#5cff9d;text-shadow:0 0 18px rgba(92,255,157,.55)}
+.launch-countdown-grid small{color:#b9f5cf}
+.launch-countdown-compact{margin:16px 0;padding:16px;max-width:none}.launch-countdown-compact .launch-countdown-grid strong{font-size:clamp(1.25rem,4vw,1.8rem)}
+.gallery-secure{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery-secure .shot{margin:0}.gallery-secure img{width:100%;height:auto;border-radius:18px;border:1px solid var(--card-border);box-shadow:var(--card-shadow)}.gallery-secure figcaption{margin-top:8px;color:var(--muted);font-weight:700;text-align:center}
+@media(max-width:760px){.gallery-secure{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.launch-countdown::before{animation:none}}
