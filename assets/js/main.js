@@ -173,3 +173,28 @@ document.querySelectorAll('[data-copy]').forEach(button=>{button.addEventListene
       if(empty)empty.hidden=visible!==0;
     });}
 })();
+
+(function(){
+  // Cronômetro de lançamento: nenhum link de download é exposto antes da data.
+  document.querySelectorAll('[data-countdown]').forEach(function(box){
+    var target=Date.parse(box.dataset.target);
+    var days=box.querySelector('[data-countdown-days]'),hours=box.querySelector('[data-countdown-hours]'),minutes=box.querySelector('[data-countdown-minutes]'),seconds=box.querySelector('[data-countdown-seconds]'),status=box.querySelector('[data-countdown-status]');
+    if(!target||!days||!hours||!minutes||!seconds)return;
+    function pad(n){return String(n).padStart(2,'0');}
+    function tick(){
+      var diff=target-Date.now();
+      if(diff<=0){
+        days.textContent='00';hours.textContent='00';minutes.textContent='00';seconds.textContent='00';
+        if(status)status.textContent='Chegou a hora do lançamento. Atualize esta página para acessar o download oficial.';
+        box.classList.add('is-live');return false;
+      }
+      var total=Math.floor(diff/1000);
+      days.textContent=pad(Math.floor(total/86400));
+      hours.textContent=pad(Math.floor(total%86400/3600));
+      minutes.textContent=pad(Math.floor(total%3600/60));
+      seconds.textContent=pad(total%60);
+      return true;
+    }
+    if(tick()){var timer=setInterval(function(){if(!tick())clearInterval(timer);},1000);}
+  });
+})();

@@ -415,3 +415,14 @@ html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .change-date,html[data-
 @media(min-width:1600px){
   .wrap{width:min(1320px,calc(100% - 96px))}
 }
+
+/* Cronômetro de lançamento KMZ Secure (2026-12-31) */
+.launch-countdown{margin:20px 0;padding:20px;border:1px solid var(--card-border);border-radius:16px;background:linear-gradient(180deg,var(--card),var(--surface-2));box-shadow:var(--card-shadow);max-width:620px}
+.launch-countdown-title{margin:0;font-weight:900;font-size:1.15rem;color:var(--ink)}
+.launch-countdown-date{margin:4px 0 16px;color:var(--muted);font-weight:750}
+.launch-countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.launch-countdown-grid span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px;border:1px solid var(--card-border);border-radius:12px;background:var(--bg)}
+.launch-countdown-grid strong{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1;color:var(--green);font-variant-numeric:tabular-nums}
+.launch-countdown-grid small{color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.72rem}
+.launch-countdown-status{margin:14px 0 0;color:var(--muted);font-weight:700}
+@media(max-width:480px){.launch-countdown{padding:16px}.launch-countdown-grid{gap:7px}.launch-countdown-grid span{padding:11px 3px}}
